@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Sugar Le Delightzz — site script (vanilla JS, no tracking)
+   Sugarle Delightzz — site script (vanilla JS, no tracking)
    ========================================================================== */
 
 var WHATSAPP_NUMBER = '919843906979';
