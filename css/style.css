@@ -19,7 +19,7 @@
 
 	--radius: 14px;
 	--radius-sm: 8px;
-	--header-h: 72px;
+	--header-h: 88px;
 	--container: 1160px;
 	--shadow: 0 1px 2px rgba(120, 20, 10, .04), 0 8px 24px rgba(120, 20, 10, .06);
 }
@@ -151,7 +151,7 @@ button { font: inherit; color: inherit; }
 .site-header.is-scrolled { border-bottom-color: var(--line); }
 
 .header__inner {
-	display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+	display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 1rem;
 	height: var(--header-h);
 }
 
@@ -160,6 +160,12 @@ button { font: inherit; color: inherit; }
 	text-decoration: none;
 }
 .brand__logo { width: 44px; height: 44px; border-radius: 50%; }
+.brand__logo--header { width: 72px; height: 72px; transition: transform .2s; }
+.brand:hover .brand__logo--header { transform: scale(1.04); }
+@media (max-width: 1080px) {
+	:root { --header-h: 76px; }
+	.brand__logo--header { width: 60px; height: 60px; }
+}
 .brand__name {
 	display: inline-flex; align-items: center; gap: .45rem;
 	font-family: "Dancing Script", var(--font-display);
@@ -176,7 +182,12 @@ button { font: inherit; color: inherit; }
 	background: var(--accent); color: var(--cream);
 }
 
-.primary-nav { display: flex; align-items: center; gap: 2rem; }
+.primary-nav {
+	grid-column: 1 / -1; grid-row: 1;
+	display: flex; align-items: center; justify-content: space-between; gap: 2rem;
+}
+/* logo + name sit in the centre column, on top of the nav row */
+.site-header .brand { grid-column: 2; grid-row: 1; position: relative; z-index: 1; }
 .primary-nav ul { display: flex; gap: 1.75rem; list-style: none; margin: 0; padding: 0; }
 .primary-nav ul a {
 	text-decoration: none; font-size: .9375rem; font-weight: 500; color: var(--muted);
@@ -199,8 +210,8 @@ button { font: inherit; color: inherit; }
 .nav-toggle[aria-expanded="true"] .nav-toggle__bar:nth-of-type(2) { transform: translateY(3.5px) rotate(45deg); }
 .nav-toggle[aria-expanded="true"] .nav-toggle__bar:nth-of-type(3) { transform: translateY(-3.5px) rotate(-45deg); }
 
-@media (max-width: 860px) {
-	.nav-toggle { display: block; }
+@media (max-width: 1080px) {
+	.nav-toggle { display: block; grid-column: 3; grid-row: 1; justify-self: end; }
 
 	.primary-nav {
 		position: absolute; top: var(--header-h); left: 0; right: 0;
@@ -441,6 +452,13 @@ button { font: inherit; color: inherit; }
 }
 .story__text .section-title { margin-bottom: 1.5rem; }
 .story__text p:not(.eyebrow):not(.story__sign) { color: var(--muted); margin-bottom: 1rem; }
+.story__title { font-size: clamp(1.8rem, 1.3rem + 1.8vw, 2.5rem); }
+.story__text p.story__closing {
+	margin-top: 1.5rem;
+	font-family: var(--font-display); font-style: italic;
+	font-size: 1.25rem; line-height: 1.4;
+	color: var(--ink);
+}
 .story__sign {
 	margin-top: 2rem; padding-top: 1.5rem;
 	border-top: 1px solid rgba(179, 21, 30, .2);
@@ -454,6 +472,87 @@ button { font: inherit; color: inherit; }
 
 @media (max-width: 860px) {
 	.story { grid-template-columns: 1fr; }
+}
+
+/* --------------------------------------------------------------------------
+   Workshop
+   -------------------------------------------------------------------------- */
+.workshop__grid {
+	display: grid;
+	grid-template-columns: 1.4fr 1fr 1fr;
+	gap: 1.25rem;
+}
+.workshop-card {
+	padding: 1.75rem;
+	background: var(--surface);
+	border: 1px solid var(--line);
+	border-radius: var(--radius);
+}
+.workshop-card__title {
+	font-family: var(--font-display); font-weight: 500;
+	font-size: 1.35rem; margin-bottom: 1rem;
+}
+.ticks { list-style: none; margin: 0; padding: 0; display: grid; gap: .55rem; }
+.ticks li { position: relative; padding-left: 1.75rem; color: var(--muted); }
+.ticks li::before {
+	content: "✓";
+	position: absolute; left: 0; top: .05em;
+	width: 1.2rem; height: 1.2rem; border-radius: 50%;
+	display: grid; place-items: center;
+	font-size: .75rem; font-weight: 700;
+	background: var(--accent); color: var(--cream);
+}
+
+.workshop-card__label {
+	display: inline-block;
+	padding: .3em .75em;
+	font-size: .8rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase;
+	color: var(--cream); background: var(--accent);
+	border-radius: 999px;
+}
+.workshop-card__fee {
+	margin-top: 1.1rem;
+	font-family: var(--font-display); font-weight: 500;
+	font-size: 2.2rem; line-height: 1.1;
+}
+.workshop-card__fee span { font-family: var(--font-body); font-size: .9rem; color: var(--muted); }
+.workshop-card__facts { margin: 1.25rem 0 0; }
+.workshop-card__facts div {
+	display: flex; justify-content: space-between; gap: 1rem;
+	padding: .55rem 0; border-top: 1px dashed var(--line);
+}
+.workshop-card__facts dt { color: var(--muted); font-size: .95rem; }
+.workshop-card__facts dd { margin: 0; font-weight: 600; }
+
+.workshop__foot {
+	display: grid;
+	grid-template-columns: 1.4fr 1fr;
+	gap: 1.25rem 3rem;
+	align-items: center;
+	margin-top: 2.5rem; padding-top: 2rem;
+	border-top: 1px solid var(--line);
+}
+.trainer__label { font-size: .8rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.trainer__name { margin-top: .35rem; font-family: var(--font-display); font-weight: 500; font-size: 1.5rem; }
+.trainer__role { color: var(--muted); font-size: .95rem; }
+.trainer__quote { margin-top: .85rem; font-family: var(--font-display); font-style: italic; font-size: 1.1rem; line-height: 1.45; }
+
+.workshop__cta {
+	padding: 1.75rem;
+	text-align: center;
+	background: var(--tint);
+	border-radius: var(--radius);
+}
+.workshop__cta p:first-child { color: var(--muted); margin-bottom: 1rem; }
+.workshop__tagline { margin-top: 1rem; font-family: "Dancing Script", var(--font-display); font-weight: 700; font-size: 1.5rem; color: var(--accent); }
+
+@media (max-width: 900px) {
+	.workshop__grid { grid-template-columns: 1fr 1fr; }
+	.workshop-card--learn { grid-column: 1 / -1; }
+	.workshop__foot { grid-template-columns: 1fr; }
+}
+@media (max-width: 520px) {
+	.workshop__grid { grid-template-columns: 1fr; }
 }
 
 /* --------------------------------------------------------------------------

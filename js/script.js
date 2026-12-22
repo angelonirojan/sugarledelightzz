@@ -48,7 +48,7 @@ function initMobileMenu() {
 	});
 
 	window.addEventListener('resize', function () {
-		if (window.innerWidth > 860) setOpen(false);
+		if (window.innerWidth > 1080) setOpen(false);
 	});
 }
 
